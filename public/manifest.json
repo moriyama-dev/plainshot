@@ -32,6 +32,9 @@
         "default": "Alt+Shift+P"
       },
       "description": "__MSG_cmdCaptureFullPage__"
+    },
+    "capture-site": {
+      "description": "__MSG_cmdCaptureSite__"
     }
   },
   "homepage_url": "https://github.com/moriyama-dev/plainshot"

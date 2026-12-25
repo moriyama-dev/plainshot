@@ -1,14 +1,23 @@
 import { captureWithDebugger } from '../capture/cdp-capture.js';
 import { preloadLazyContent } from '../capture/injected.js';
 import { captureByScrolling } from '../capture/scroll-capture.js';
-import { REPOSITORY_URL, buildReportUrl, describeBrowser } from '../lib/feedback.js';
+import { readEnvironment } from '../lib/environment.js';
+import { REPOSITORY_URL, buildReportUrl, buildRequestUrl } from '../lib/feedback.js';
 import { buildFilename } from '../lib/filename.js';
 import { runInPage } from '../lib/inject.js';
 import type { CaptureResult, PageMetrics } from '../types.js';
 
 const CAPTURE_COMMAND = 'capture-full-page';
+const SITE_COMMAND = 'capture-site';
+const MENU_SITE = 'capture-site';
+const MENU_SEPARATOR = 'separator';
 const MENU_REPORT = 'report-problem';
+const MENU_REQUEST = 'request-feature';
 const MENU_GITHUB = 'open-github';
+
+const SITE_CAPTURE_PAGE = 'crawl/crawl.html';
+const SITE_CAPTURE_PORT = 'site-capture';
+const MAX_SLEEP_MS = 60_000;
 
 // Browser-owned pages never allow script injection or tab capture.
 const RESTRICTED_SCHEME = /^(chrome|edge|about|devtools|view-source|chrome-extension):/i;
@@ -90,54 +99,95 @@ chrome.action.onClicked.addListener((tab) => {
   void capture(tab);
 });
 
+/**
+ * Opens the site capture page next to the tab it was asked for, with that
+ * tab's address filled in as the place to start.
+ */
+async function openSiteCapture(tab: chrome.tabs.Tab | undefined): Promise<void> {
+  const page = new URL(chrome.runtime.getURL(SITE_CAPTURE_PAGE));
+  if (tab?.url && /^https?:/i.test(tab.url) && !isRestricted(tab.url)) {
+    page.searchParams.set('url', tab.url);
+  }
+  await chrome.tabs.create({
+    url: page.href,
+    ...(tab ? { index: tab.index + 1, windowId: tab.windowId } : {}),
+  });
+}
+
 chrome.commands.onCommand.addListener((command, tab) => {
-  if (command !== CAPTURE_COMMAND) return;
+  if (command !== CAPTURE_COMMAND && command !== SITE_COMMAND) return;
+  const run = (target: chrome.tabs.Tab): void => {
+    void (command === SITE_COMMAND ? openSiteCapture(target) : capture(target));
+  };
   if (tab) {
-    void capture(tab);
+    run(tab);
     return;
   }
   void chrome.tabs.query({ active: true, currentWindow: true }).then(([active]) => {
-    if (active) void capture(active);
+    if (active) run(active);
   });
 });
 
-// "Report a problem" and "GitHub" live on the toolbar button's right-click
-// menu, since Plainshot has no other UI to put them in.
+// Everything other than the one-click capture lives on the toolbar button's
+// right-click menu, since a click on the button itself must stay a capture.
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({
-      id: MENU_REPORT,
-      title: chrome.i18n.getMessage('menuReportProblem'),
-      contexts: ['action'],
-    });
-    chrome.contextMenus.create({
-      id: MENU_GITHUB,
-      title: chrome.i18n.getMessage('menuGitHub'),
-      contexts: ['action'],
-    });
+    const entries: [string, string][] = [
+      [MENU_SITE, 'menuCaptureSite'],
+      [MENU_SEPARATOR, ''],
+      [MENU_REPORT, 'menuReportProblem'],
+      [MENU_REQUEST, 'menuRequestFeature'],
+      [MENU_GITHUB, 'menuGitHub'],
+    ];
+    for (const [id, message] of entries) {
+      chrome.contextMenus.create(
+        message
+          ? { id, title: chrome.i18n.getMessage(message), contexts: ['action'] }
+          : { id, type: 'separator', contexts: ['action'] },
+      );
+    }
   });
 });
 
-interface NavigatorWithUAData extends Navigator {
-  userAgentData?: { brands: { brand: string; version: string }[] };
-}
-
-export async function reportUrl(now = new Date()): Promise<string> {
-  const platform = await chrome.runtime.getPlatformInfo();
-  const nav = navigator as NavigatorWithUAData;
-  return buildReportUrl({
-    version: chrome.runtime.getManifest().version,
-    browser: describeBrowser(nav.userAgentData?.brands, navigator.userAgent),
-    os: `${platform.os} (${platform.arch})`,
-    language: chrome.i18n.getUILanguage(),
-    now,
-  });
-}
-
-chrome.contextMenus.onClicked.addListener((info) => {
-  if (info.menuItemId === MENU_GITHUB) {
+chrome.contextMenus.onClicked.addListener((info, tab) => {
+  if (info.menuItemId === MENU_SITE) {
+    void openSiteCapture(tab);
+  } else if (info.menuItemId === MENU_GITHUB) {
     void chrome.tabs.create({ url: REPOSITORY_URL });
   } else if (info.menuItemId === MENU_REPORT) {
-    void reportUrl().then((url) => chrome.tabs.create({ url }));
+    void readEnvironment().then((env) => chrome.tabs.create({ url: buildReportUrl(env) }));
+  } else if (info.menuItemId === MENU_REQUEST) {
+    void readEnvironment().then((env) => chrome.tabs.create({ url: buildRequestUrl(env) }));
   }
+});
+
+// The site capture page waits through this worker, because timers in a tab
+// that is not in front are slowed down and a worker's are not.
+chrome.runtime.onMessage.addListener((message: unknown, sender, sendResponse) => {
+  if (sender.id !== chrome.runtime.id) return false;
+  const request = message as { type?: unknown; ms?: unknown } | null;
+  if (request?.type !== 'sleep' || typeof request.ms !== 'number') return false;
+  setTimeout(
+    () => {
+      sendResponse(true);
+    },
+    Math.max(0, Math.min(MAX_SLEEP_MS, request.ms)),
+  );
+  return true;
+});
+
+// If the site capture page goes away in the middle of a run, its capture tab
+// would be left behind with the debugger still attached. Clean up after it.
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== SITE_CAPTURE_PORT || port.sender?.id !== chrome.runtime.id) return;
+  let tabId: number | undefined;
+  port.onMessage.addListener((message: unknown) => {
+    const claimed = (message as { tabId?: unknown } | null)?.tabId;
+    if (typeof claimed === 'number') tabId = claimed;
+  });
+  port.onDisconnect.addListener(() => {
+    if (tabId === undefined) return;
+    void chrome.debugger.detach({ tabId }).catch(() => undefined);
+    void chrome.tabs.remove(tabId).catch(() => undefined);
+  });
 });

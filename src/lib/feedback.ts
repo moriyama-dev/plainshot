@@ -1,6 +1,7 @@
-// Builds the links behind the "Report a problem" and "GitHub" entries in the
-// toolbar button's context menu. Nothing is sent anywhere: the browser opens a
-// pre-filled GitHub issue form and the user decides whether to submit it.
+// Builds the links behind "Report a problem", "Request a feature" and "GitHub"
+// in the toolbar button's context menu and on the site capture page. Nothing
+// is sent anywhere: the browser opens a pre-filled GitHub issue form and the
+// user decides whether to submit it.
 
 export const REPOSITORY_URL = 'https://github.com/moriyama-dev/plainshot';
 
@@ -29,16 +30,8 @@ export function torontoTimestamp(now: Date): string {
   return `${get('year')}-${get('month')}-${get('day')} ${get('hour')}:${get('minute')} ${get('timeZoneName')}`;
 }
 
-export function buildReportUrl(env: ReportEnvironment): string {
-  // Deliberately no page URL: the page the user was on may be private.
-  const body = [
-    '### What happened?',
-    '',
-    '',
-    '### Steps to reproduce',
-    '',
-    '1. ',
-    '',
+function environmentLines(env: ReportEnvironment): string[] {
+  return [
     '### Environment',
     '',
     `- Plainshot: ${env.version}`,
@@ -47,8 +40,37 @@ export function buildReportUrl(env: ReportEnvironment): string {
     `- Language: ${env.language}`,
     `- Reported at: ${torontoTimestamp(env.now)}`,
     '',
-  ].join('\n');
-  return `${REPOSITORY_URL}/issues/new?body=${encodeURIComponent(body)}`;
+  ];
+}
+
+function issueUrl(lines: string[]): string {
+  return `${REPOSITORY_URL}/issues/new?body=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function buildReportUrl(env: ReportEnvironment): string {
+  // Deliberately no page URL: the page the user was on may be private.
+  return issueUrl([
+    '### What happened?',
+    '',
+    '',
+    '### Steps to reproduce',
+    '',
+    '1. ',
+    '',
+    ...environmentLines(env),
+  ]);
+}
+
+export function buildRequestUrl(env: ReportEnvironment): string {
+  return issueUrl([
+    '### What I would like',
+    '',
+    '',
+    '### What it would make easier',
+    '',
+    '',
+    ...environmentLines(env),
+  ]);
 }
 
 interface Brand {

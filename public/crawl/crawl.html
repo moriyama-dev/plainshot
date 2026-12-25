@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plainshot</title>
+    <link rel="icon" href="../icons/icon32.png" />
+    <link rel="stylesheet" href="crawl.css" />
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <img src="../icons/icon48.png" alt="" width="40" height="40" />
+        <div>
+          <h1 data-i18n="crawlTitle"></h1>
+          <p class="lead" data-i18n="crawlLead"></p>
+        </div>
+      </header>
+
+      <form id="setup" novalidate>
+        <label class="field">
+          <span data-i18n="crawlStartUrl"></span>
+          <input
+            id="start-url"
+            type="url"
+            inputmode="url"
+            spellcheck="false"
+            autocomplete="off"
+            required
+          />
+        </label>
+        <p id="start-error" class="error" hidden></p>
+
+        <div class="row">
+          <label class="field">
+            <span data-i18n="crawlDepth"></span>
+            <input id="max-depth" type="number" min="0" max="10" step="1" />
+            <small data-i18n="crawlDepthHint"></small>
+          </label>
+          <label class="field">
+            <span data-i18n="crawlMaxPages"></span>
+            <input id="max-pages" type="number" min="1" max="500" step="1" />
+            <small data-i18n="crawlMaxPagesHint"></small>
+          </label>
+        </div>
+
+        <fieldset>
+          <legend data-i18n="crawlScope"></legend>
+          <label class="choice"
+            ><input type="radio" name="scope" value="host" /><span data-i18n="crawlScopeHost"></span
+          ></label>
+          <label class="choice"
+            ><input type="radio" name="scope" value="subdomains" /><span
+              data-i18n="crawlScopeSubdomains"
+            ></span
+          ></label>
+          <label class="choice"
+            ><input type="radio" name="scope" value="any" /><span data-i18n="crawlScopeAny"></span
+          ></label>
+          <label class="choice spaced"
+            ><input id="under-start-path" type="checkbox" /><span
+              data-i18n="crawlUnderStartPath"
+            ></span
+          ></label>
+          <label class="choice"
+            ><input id="respect-robots" type="checkbox" /><span
+              data-i18n="crawlRespectRobots"
+            ></span
+          ></label>
+        </fieldset>
+
+        <details>
+          <summary data-i18n="crawlMoreOptions"></summary>
+
+          <div class="row">
+            <label class="field">
+              <span data-i18n="crawlWidth"></span>
+              <select id="width">
+                <option value="1280" data-i18n="crawlWidth1280"></option>
+                <option value="1440" data-i18n="crawlWidth1440"></option>
+                <option value="1920" data-i18n="crawlWidth1920"></option>
+                <option value="768" data-i18n="crawlWidth768"></option>
+                <option value="390" data-i18n="crawlWidth390"></option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="crawlSettle"></span>
+              <select id="settle">
+                <option value="0" data-i18n="crawlSettle0"></option>
+                <option value="500" data-i18n="crawlSettle500"></option>
+                <option value="1000" data-i18n="crawlSettle1000"></option>
+                <option value="2000" data-i18n="crawlSettle2000"></option>
+                <option value="5000" data-i18n="crawlSettle5000"></option>
+              </select>
+              <small data-i18n="crawlSettleHint"></small>
+            </label>
+          </div>
+
+          <fieldset>
+            <legend data-i18n="crawlImages"></legend>
+            <label class="choice"
+              ><input id="save-full" type="checkbox" /><span data-i18n="crawlSaveFull"></span
+            ></label>
+            <label class="choice"
+              ><input id="save-screens" type="checkbox" /><span data-i18n="crawlSaveScreens"></span
+            ></label>
+          </fieldset>
+
+          <label class="field">
+            <span data-i18n="crawlSkip"></span>
+            <textarea id="skip-patterns" rows="6" spellcheck="false"></textarea>
+            <small data-i18n="crawlSkipHint"></small>
+          </label>
+          <button id="reset-skip" type="button" class="quiet" data-i18n="crawlSkipReset"></button>
+        </details>
+
+        <p class="notice" data-i18n="crawlSignedInNotice"></p>
+
+        <div class="actions">
+          <button id="start" type="submit" class="primary" data-i18n="crawlStart"></button>
+        </div>
+      </form>
+
+      <section id="run" hidden>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <progress id="progress" max="1" value="0"></progress>
+        <p id="counts" class="counts"></p>
+        <div class="actions">
+          <button id="stop" type="button" data-i18n="crawlStop"></button>
+        </div>
+      </section>
+
+      <section id="done" hidden>
+        <h2 id="done-title"></h2>
+        <p id="done-summary"></p>
+        <p id="done-file" class="file"></p>
+        <p id="done-error" class="error" hidden></p>
+        <p class="notice" data-i18n="crawlShareNotice"></p>
+        <div class="actions">
+          <button id="save-again" type="button" class="primary" data-i18n="crawlSaveAgain"></button>
+          <button id="restart" type="button" data-i18n="crawlRestart"></button>
+          <a
+            id="report-failure"
+            class="button-link"
+            target="_blank"
+            rel="noopener"
+            data-i18n="menuReportProblem"
+            hidden
+          ></a>
+        </div>
+      </section>
+
+      <section id="results" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col" data-i18n="crawlColPage"></th>
+              <th scope="col" data-i18n="crawlColSize"></th>
+              <th scope="col" data-i18n="crawlColResult"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+
+      <footer>
+        <a id="link-report" target="_blank" rel="noopener" data-i18n="menuReportProblem"></a>
+        <a id="link-request" target="_blank" rel="noopener" data-i18n="menuRequestFeature"></a>
+        <a id="link-github" target="_blank" rel="noopener" data-i18n="menuGitHub"></a>
+      </footer>
+    </main>
+    <script type="module" src="crawl.js"></script>
+  </body>
+</html>

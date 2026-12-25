@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -18,22 +18,31 @@ rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
 await build({
-  entryPoints: [join(ROOT, 'src', 'background', 'service-worker.ts')],
-  outfile: join(DIST, 'background', 'service-worker.js'),
+  entryPoints: {
+    'background/service-worker': join(ROOT, 'src', 'background', 'service-worker.ts'),
+    'crawl/crawl': join(ROOT, 'src', 'crawl', 'crawl-page.ts'),
+  },
+  outdir: DIST,
   bundle: true,
   format: 'esm',
   platform: 'browser',
   // Matches minimum_chrome_version in the manifest.
   target: 'chrome116',
-  // Deliberately unminified: functions in capture/injected.ts are serialised
-  // with toString() and evaluated in the page, and a bundler that hoists a
-  // shared helper out of one of them would break it silently.
+  // Deliberately unminified: functions in capture/injected.ts and
+  // crawl/injected.ts are serialised with toString() and evaluated in the
+  // page, and a bundler that hoists a shared helper out of one of them would
+  // break it silently.
   minify: false,
   legalComments: 'none',
   logLevel: 'info',
 });
 
-cpSync(PUBLIC, DIST, { recursive: true });
+// Finder on macOS drops a .DS_Store into every folder it shows; it must not
+// end up in the package.
+cpSync(PUBLIC, DIST, {
+  recursive: true,
+  filter: (source) => basename(source) !== '.DS_Store',
+});
 
 // The store rejects a package whose manifest version drifts from the release,
 // so package.json stays the single source of truth.
