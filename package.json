@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts",
     "format": "prettier --write \"**/*.{ts,js,mjs,json,md}\"",
-    "test": "node --test test/*.test.ts",
+    "test": "node --import ./test/resolve-ts.mjs --test test/*.test.ts",
     "e2e": "node scripts/e2e.mjs",
     "store-images": "node scripts/store-images.mjs"
   },
