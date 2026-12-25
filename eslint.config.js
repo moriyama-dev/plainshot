@@ -34,6 +34,8 @@ export default [
   {
     // Callbacks passed to worker.evaluate() run inside the extension.
     files: ['scripts/e2e.mjs'],
-    languageOptions: { globals: { chrome: 'readonly' } },
+    languageOptions: {
+      globals: { chrome: 'readonly', createImageBitmap: 'readonly', OffscreenCanvas: 'readonly' },
+    },
   },
 ];
