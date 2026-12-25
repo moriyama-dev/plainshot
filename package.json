@@ -1,6 +1,6 @@
 {
   "name": "plainshot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Full page screenshot extension for Microsoft Edge and Google Chrome.",
   "private": true,
   "license": "MIT",
