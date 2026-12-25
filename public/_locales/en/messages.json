@@ -4,8 +4,8 @@
     "description": "Extension name shown in the browser and in the store listing."
   },
   "extDescription": {
-    "message": "Capture an entire web page as a single image in one click. Fast, seamless, and fully offline.",
-    "description": "Short store description."
+    "message": "Capture a full web page as one image in one click, or follow its links and save a whole site as a ZIP. Nothing is uploaded.",
+    "description": "Short store description, 132 characters at most."
   },
   "actionTitle": {
     "message": "Capture full page (Alt+Shift+P)",
@@ -15,6 +15,10 @@
     "message": "Capture the full page",
     "description": "Keyboard shortcut description."
   },
+  "cmdCaptureSite": {
+    "message": "Capture this site (follow links)",
+    "description": "Keyboard shortcut description. No key is assigned by default."
+  },
   "errRestrictedPage": {
     "message": "This page cannot be captured by extensions.",
     "description": "Shown when the tab is a browser internal page."
@@ -23,12 +27,206 @@
     "message": "Capture failed.",
     "description": "Generic capture failure."
   },
+  "menuCaptureSite": {
+    "message": "Capture this site…",
+    "description": "Toolbar button context menu: opens the site capture page."
+  },
   "menuReportProblem": {
     "message": "Report a problem",
-    "description": "Toolbar button context menu: opens a pre-filled GitHub issue."
+    "description": "Toolbar button context menu and page footer: opens a pre-filled GitHub issue."
+  },
+  "menuRequestFeature": {
+    "message": "Request a feature",
+    "description": "Toolbar button context menu and page footer: opens a pre-filled GitHub issue for a request."
   },
   "menuGitHub": {
     "message": "GitHub",
-    "description": "Toolbar button context menu: opens the source repository."
+    "description": "Toolbar button context menu and page footer: opens the source repository."
+  },
+  "crawlTitle": {
+    "message": "Capture a site",
+    "description": "Heading of the site capture page."
+  },
+  "crawlLead": {
+    "message": "Plainshot opens the start page, follows its links, and saves every page as images and text in one ZIP file."
+  },
+  "crawlStartUrl": {
+    "message": "Start page"
+  },
+  "crawlStartUrlError": {
+    "message": "Enter a web address that starts with http:// or https://."
+  },
+  "crawlDepth": {
+    "message": "Depth"
+  },
+  "crawlDepthHint": {
+    "message": "0 saves this page only. 1 adds the pages it links to, 2 adds the pages those link to."
+  },
+  "crawlMaxPages": {
+    "message": "Page limit"
+  },
+  "crawlMaxPagesHint": {
+    "message": "The capture stops once this many pages are saved (1 to 500)."
+  },
+  "crawlScope": {
+    "message": "Which links to follow"
+  },
+  "crawlScopeHost": {
+    "message": "This site only (the same host as the start page)"
+  },
+  "crawlScopeSubdomains": {
+    "message": "This site and its subdomains"
+  },
+  "crawlScopeAny": {
+    "message": "Any site"
+  },
+  "crawlUnderStartPath": {
+    "message": "Only pages under the start page's folder"
+  },
+  "crawlRespectRobots": {
+    "message": "Leave out pages that the site's robots.txt disallows"
+  },
+  "crawlMoreOptions": {
+    "message": "More options"
+  },
+  "crawlWidth": {
+    "message": "Page width"
+  },
+  "crawlWidth1280": {
+    "message": "1280 px (desktop)"
+  },
+  "crawlWidth1440": {
+    "message": "1440 px (wide desktop)"
+  },
+  "crawlWidth1920": {
+    "message": "1920 px (full HD)"
+  },
+  "crawlWidth768": {
+    "message": "768 px (tablet)"
+  },
+  "crawlWidth390": {
+    "message": "390 px (phone)"
+  },
+  "crawlSettle": {
+    "message": "Wait after each page loads"
+  },
+  "crawlSettle0": {
+    "message": "No extra wait"
+  },
+  "crawlSettle500": {
+    "message": "0.5 seconds"
+  },
+  "crawlSettle1000": {
+    "message": "1 second"
+  },
+  "crawlSettle2000": {
+    "message": "2 seconds"
+  },
+  "crawlSettle5000": {
+    "message": "5 seconds"
+  },
+  "crawlSettleHint": {
+    "message": "Raise this if pages are captured before they finish drawing."
+  },
+  "crawlImages": {
+    "message": "Images to save"
+  },
+  "crawlSaveFull": {
+    "message": "The whole page as one image (PNG)"
+  },
+  "crawlSaveScreens": {
+    "message": "The page cut into screen-sized pieces (JPEG), which are easier to read than one very tall image"
+  },
+  "crawlSkip": {
+    "message": "Never open links that contain"
+  },
+  "crawlSkipHint": {
+    "message": "One per line. Plainshot opens a link the same way a click would, so keep everything here that signs you out or deletes something."
+  },
+  "crawlSkipReset": {
+    "message": "Restore the default list"
+  },
+  "crawlSignedInNotice": {
+    "message": "Pages open in your browser as you, so the capture shows what you see, including pages you are signed in to. While it runs, the browser shows a “started debugging this browser” notice. Cancelling that notice stops the capture."
+  },
+  "crawlStart": {
+    "message": "Start capture"
+  },
+  "crawlStop": {
+    "message": "Stop and save what is done"
+  },
+  "crawlStopping": {
+    "message": "Stopping after this page…"
+  },
+  "crawlStatusPreparing": {
+    "message": "Getting ready…"
+  },
+  "crawlStatusCapturing": {
+    "message": "Capturing page $1 (limit $2): $3",
+    "description": "$1 is the page number, $2 the page limit, $3 the address."
+  },
+  "crawlStatusPacking": {
+    "message": "Writing the ZIP file…"
+  },
+  "crawlCounts": {
+    "message": "Saved: $1 · Waiting: $2 · Not captured: $3"
+  },
+  "crawlColPage": {
+    "message": "Page"
+  },
+  "crawlColSize": {
+    "message": "Size"
+  },
+  "crawlColResult": {
+    "message": "Result"
+  },
+  "crawlRowSaved": {
+    "message": "Saved"
+  },
+  "crawlRowSavedWithNotes": {
+    "message": "Saved, with a note"
+  },
+  "crawlRowFailed": {
+    "message": "Could not be loaded: $1"
+  },
+  "crawlDoneTitle": {
+    "message": "The capture is saved"
+  },
+  "crawlDoneSummary": {
+    "message": "$1 pages saved. $2 addresses were found but not captured."
+  },
+  "crawlDoneFile": {
+    "message": "Saved to your downloads folder as $1 ($2)",
+    "description": "$1 is the file path, $2 its size."
+  },
+  "crawlEndComplete": {
+    "message": "Every page within your settings was captured."
+  },
+  "crawlEndPageLimit": {
+    "message": "Stopped at the page limit. More pages were waiting; raise the limit to get them."
+  },
+  "crawlEndSizeLimit": {
+    "message": "Stopped because the ZIP file was getting too large."
+  },
+  "crawlEndStopped": {
+    "message": "You stopped the capture. The pages saved so far are in the ZIP file."
+  },
+  "crawlEndTabClosed": {
+    "message": "The capture tab was closed or the debugging notice was cancelled. The pages saved so far are in the ZIP file."
+  },
+  "crawlFailedTitle": {
+    "message": "Nothing could be captured"
+  },
+  "crawlFailedSummary": {
+    "message": "The start page could not be loaded: $1"
+  },
+  "crawlShareNotice": {
+    "message": "The ZIP file holds what these pages showed in your browser, including anything visible only because you were signed in. Look through it before you share it."
+  },
+  "crawlSaveAgain": {
+    "message": "Save the ZIP file again…"
+  },
+  "crawlRestart": {
+    "message": "Capture another site"
   }
 }

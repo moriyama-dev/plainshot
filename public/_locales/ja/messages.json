@@ -3,7 +3,7 @@
     "message": "Plainshot — ページ全体のスクリーンショット"
   },
   "extDescription": {
-    "message": "ウェブページ全体をワンクリックで1枚の画像として保存します。高速、継ぎ目なし、通信は一切ありません。"
+    "message": "ウェブページ全体をワンクリックで1枚の画像に。リンク先もたどって、サイト全体を ZIP 1つにまとめて保存できます。アップロードは一切ありません。"
   },
   "actionTitle": {
     "message": "ページ全体をキャプチャ (Alt+Shift+P)"
@@ -11,16 +11,208 @@
   "cmdCaptureFullPage": {
     "message": "ページ全体をキャプチャ"
   },
+  "cmdCaptureSite": {
+    "message": "サイトをまとめてキャプチャ（リンク先も保存）"
+  },
   "errRestrictedPage": {
     "message": "このページは拡張機能からキャプチャできません。"
   },
   "errCaptureFailed": {
     "message": "キャプチャに失敗しました。"
   },
+  "menuCaptureSite": {
+    "message": "サイトをまとめてキャプチャ…"
+  },
   "menuReportProblem": {
     "message": "問題を報告"
   },
+  "menuRequestFeature": {
+    "message": "要望を伝える"
+  },
   "menuGitHub": {
     "message": "GitHub"
+  },
+  "crawlTitle": {
+    "message": "サイトをまとめてキャプチャ"
+  },
+  "crawlLead": {
+    "message": "最初のページを開き、そこにあるリンクをたどって、各ページを画像とテキストで保存します。結果は ZIP ファイル1つにまとまります。"
+  },
+  "crawlStartUrl": {
+    "message": "最初のページ"
+  },
+  "crawlStartUrlError": {
+    "message": "http:// または https:// で始まるアドレスを入れてください。"
+  },
+  "crawlDepth": {
+    "message": "深さ"
+  },
+  "crawlDepthHint": {
+    "message": "0 はこのページだけ。1 でリンク先のページ、2 でさらにその先のページまで保存します。"
+  },
+  "crawlMaxPages": {
+    "message": "ページ数の上限"
+  },
+  "crawlMaxPagesHint": {
+    "message": "この数のページを保存したら止まります（1〜500）。"
+  },
+  "crawlScope": {
+    "message": "たどるリンク"
+  },
+  "crawlScopeHost": {
+    "message": "このサイトだけ（最初のページと同じホスト）"
+  },
+  "crawlScopeSubdomains": {
+    "message": "このサイトと、そのサブドメイン"
+  },
+  "crawlScopeAny": {
+    "message": "すべてのサイト"
+  },
+  "crawlUnderStartPath": {
+    "message": "最初のページと同じフォルダーより下のページだけ"
+  },
+  "crawlRespectRobots": {
+    "message": "サイトの robots.txt が禁止しているページは保存しない"
+  },
+  "crawlMoreOptions": {
+    "message": "詳しい設定"
+  },
+  "crawlWidth": {
+    "message": "ページの幅"
+  },
+  "crawlWidth1280": {
+    "message": "1280 px（パソコン）"
+  },
+  "crawlWidth1440": {
+    "message": "1440 px（広めのパソコン）"
+  },
+  "crawlWidth1920": {
+    "message": "1920 px（フル HD）"
+  },
+  "crawlWidth768": {
+    "message": "768 px（タブレット）"
+  },
+  "crawlWidth390": {
+    "message": "390 px（スマートフォン）"
+  },
+  "crawlSettle": {
+    "message": "読み込みのあとに待つ時間"
+  },
+  "crawlSettle0": {
+    "message": "待たない"
+  },
+  "crawlSettle500": {
+    "message": "0.5 秒"
+  },
+  "crawlSettle1000": {
+    "message": "1 秒"
+  },
+  "crawlSettle2000": {
+    "message": "2 秒"
+  },
+  "crawlSettle5000": {
+    "message": "5 秒"
+  },
+  "crawlSettleHint": {
+    "message": "描画が終わる前に撮られてしまうときは、長くしてください。"
+  },
+  "crawlImages": {
+    "message": "保存する画像"
+  },
+  "crawlSaveFull": {
+    "message": "ページ全体を1枚の画像で（PNG）"
+  },
+  "crawlSaveScreens": {
+    "message": "ページを1画面ずつに分けた画像（JPEG）。とても縦長の1枚より読みやすくなります"
+  },
+  "crawlSkip": {
+    "message": "次の文字を含むリンクは開かない"
+  },
+  "crawlSkipHint": {
+    "message": "1行に1つ。Plainshot はクリックと同じようにリンクを開きます。ログアウトや削除につながるものは、ここから消さないでください。"
+  },
+  "crawlSkipReset": {
+    "message": "最初の一覧に戻す"
+  },
+  "crawlSignedInNotice": {
+    "message": "ページは、このブラウザーであなたとして開きます。ログイン中のサイトは、ログインした状態で写ります。実行中は、ブラウザーに「デバッグを開始しました」という通知が出ます。その通知をキャンセルすると、キャプチャは止まります。"
+  },
+  "crawlStart": {
+    "message": "キャプチャを始める"
+  },
+  "crawlStop": {
+    "message": "止めて、ここまでを保存"
+  },
+  "crawlStopping": {
+    "message": "このページが終わったら止まります…"
+  },
+  "crawlStatusPreparing": {
+    "message": "準備しています…"
+  },
+  "crawlStatusCapturing": {
+    "message": "$1 ページ目をキャプチャ中（上限 $2）: $3"
+  },
+  "crawlStatusPacking": {
+    "message": "ZIP ファイルを作っています…"
+  },
+  "crawlCounts": {
+    "message": "保存済み: $1 ・ 待ち: $2 ・ 保存しなかったもの: $3"
+  },
+  "crawlColPage": {
+    "message": "ページ"
+  },
+  "crawlColSize": {
+    "message": "大きさ"
+  },
+  "crawlColResult": {
+    "message": "結果"
+  },
+  "crawlRowSaved": {
+    "message": "保存"
+  },
+  "crawlRowSavedWithNotes": {
+    "message": "保存（注意あり）"
+  },
+  "crawlRowFailed": {
+    "message": "読み込めませんでした: $1"
+  },
+  "crawlDoneTitle": {
+    "message": "キャプチャを保存しました"
+  },
+  "crawlDoneSummary": {
+    "message": "$1 ページを保存しました。見つけたものの保存しなかったアドレスは $2 件です。"
+  },
+  "crawlDoneFile": {
+    "message": "ダウンロードフォルダーに $1 として保存しました（$2）"
+  },
+  "crawlEndComplete": {
+    "message": "設定の範囲にあるページは、すべて保存しました。"
+  },
+  "crawlEndPageLimit": {
+    "message": "ページ数の上限で止まりました。まだ残りがあります。上限を上げると保存できます。"
+  },
+  "crawlEndSizeLimit": {
+    "message": "ZIP ファイルが大きくなりすぎるため、止めました。"
+  },
+  "crawlEndStopped": {
+    "message": "途中で止めました。ここまでのページは ZIP ファイルに入っています。"
+  },
+  "crawlEndTabClosed": {
+    "message": "キャプチャ用のタブが閉じられたか、デバッグの通知がキャンセルされました。ここまでのページは ZIP ファイルに入っています。"
+  },
+  "crawlFailedTitle": {
+    "message": "キャプチャできませんでした"
+  },
+  "crawlFailedSummary": {
+    "message": "最初のページを読み込めませんでした: $1"
+  },
+  "crawlShareNotice": {
+    "message": "ZIP ファイルには、これらのページがあなたのブラウザーで表示した内容が入っています。ログインしていたから見えていたものも含まれます。人に渡す前に、中身を確かめてください。"
+  },
+  "crawlSaveAgain": {
+    "message": "ZIP ファイルをもう一度保存…"
+  },
+  "crawlRestart": {
+    "message": "別のサイトをキャプチャ"
   }
 }
