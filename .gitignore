@@ -4,3 +4,4 @@ release/
 *.zip
 .env
 .cache/
+.DS_Store
