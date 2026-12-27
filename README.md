@@ -23,11 +23,25 @@ macOS and Linux.
 
 ## Install
 
-Plainshot is not in the Edge Add-ons or Chrome Web Store yet. Until it is,
-install it from GitHub as an unpacked extension. Once it is in a store, the
-browser will keep it up to date by itself.
+There are two ways to install Plainshot. Both work on Windows, macOS and Ubuntu.
 
-### The easy way (Windows, macOS and Ubuntu)
+|                                               | Chrome Web Store | GitHub            |
+| --------------------------------------------- | ---------------- | ----------------- |
+| Version                                       | 0.1.0            | the latest, 0.2.0 |
+| Capture one page                              | Yes              | Yes               |
+| [Capture a whole site](#capture-a-whole-site) | Not yet          | Yes               |
+| Updates                                       | by itself        | run one command   |
+
+### From the Chrome Web Store (easiest, updates by itself)
+
+Open [Plainshot in the Chrome Web Store](https://chromewebstore.google.com/detail/idjcmfoaljpgdbcjmnempbddhlokilhf)
+and click **Add to Chrome**.
+
+Microsoft Edge can install it from the same page: click **Get**, choose
+**Allow** if Edge asks about extensions from other stores, then **Add
+extension**. Plainshot is not in Edge Add-ons yet.
+
+### From GitHub (the latest version)
 
 1. Download `plainshot.zip` from the
    [latest release](https://github.com/moriyama-dev/plainshot/releases/latest).
@@ -232,10 +246,11 @@ The same three links are at the bottom of the site capture page.
 
 ## Privacy
 
-Plainshot collects no data and sends nothing anywhere. A site capture loads the
-pages you asked for in your own browser, the same way opening them yourself
-would; what it reads from them goes only into the ZIP file on your computer.
-See [PRIVACY.md](PRIVACY.md).
+Plainshot sends nothing to its author or to anyone else: no analytics, no
+server, no account. To make a screenshot it has to read the page you capture;
+the result goes only into the image or ZIP file on your computer. A site
+capture loads the pages you asked for in your own browser, the same way opening
+them yourself would. See [PRIVACY.md](PRIVACY.md).
 
 ## Permissions
 
