@@ -8,6 +8,7 @@ the images in `store/images/` (from `npm run store-images`).
 - Category: Productivity (Chrome: Workflow & Planning / Tools; Edge: Productivity)
 - Language: English (also ships a Japanese UI)
 - Homepage / support URL: https://github.com/moriyama-dev/plainshot
+- Chrome Web Store page: https://chromewebstore.google.com/detail/idjcmfoaljpgdbcjmnempbddhlokilhf
 - Privacy policy URL: https://github.com/moriyama-dev/plainshot/blob/main/PRIVACY.md
 
 ## Short description (≤ 132 characters)
@@ -107,16 +108,28 @@ Plainshot は、ウェブページ全体（画面に見えていない下の部�
 
 ## Data usage (Chrome privacy practices tab)
 
-- Collected data: none of the categories (tick nothing). A site capture reads
-  page text and links, but only to write them into the ZIP file on the user's
-  own computer; nothing leaves the device.
+The Chrome Web Store counts data as handled even if it never leaves the user's
+computer, and its
+[FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq)
+names taking screenshots as an example. So do not leave everything blank.
+
+- Tick **Website content** (the images; for a site capture also the text and
+  links of each page) and **Web history** (the site's name and the time in the
+  file name; for a site capture also the addresses of the pages, written into
+  the ZIP file). Leave the rest blank.
 - Certify all three: not sold to third parties; not used for unrelated
   purposes; not used for creditworthiness or lending.
+
+These answers, `PRIVACY.md` and what the extension does have to agree. Change
+them together.
 
 ## Edge Add-ons
 
 - Same zip, description, privacy policy URL and images.
-- "Does your extension access, collect or transmit personal information?": **No**.
+- Privacy page: tick the same data types and the same three statements as for
+  Chrome, and give the privacy policy URL. If it asks whether the extension
+  accesses, collects or transmits personal information, answer **Yes**: nothing
+  is transmitted, but a captured page can show personal information.
 - Notes for certification:
 
 ```text
@@ -134,3 +147,5 @@ The "debugger" permission is used for Page.captureScreenshot with captureBeyondV
 1. Bump `version` in `package.json` (the build copies it into the manifest).
 2. Run the macOS test workflow on GitHub and wait for it to pass.
 3. `npm run build && npm run zip`, then upload the zip.
+4. When the store shows the new version, update the version table under
+   "Install" in `README.md` and `README.ja.md`.

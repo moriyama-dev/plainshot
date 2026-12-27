@@ -1,17 +1,28 @@
 # Privacy policy
 
-_Last updated: December 25, 2026_
+_Last updated: December 27, 2026_
 
 Plainshot is a browser extension that saves screenshots of web pages to your
 computer: the current page as one image, or a page and the pages it links to
 as one ZIP file.
 
-## What Plainshot collects
+## In short
 
-Nothing. Plainshot does not collect, store, transmit, sell or share any
-personal data or browsing data.
+A screenshot is a copy of a web page, so Plainshot has to handle the content
+and the address of the pages you capture. It does that in your own browser
+only. Nothing is sent to the author or to anyone else, and there is no server
+that could receive it.
 
-## How it works with your data
+## What Plainshot handles
+
+- **Website content:** the image of each page you capture. For a site capture,
+  also its title, headings, visible text and links.
+- **Web history:** the site's name and the time, which become the file name.
+  For a site capture, also the address of each page it opened and of the links
+  it found, and when each page was captured. They are written into the ZIP
+  file.
+
+## How it works
 
 - Plainshot acts only when you start a capture, by clicking its toolbar
   button, pressing its keyboard shortcut or starting a site capture.
@@ -33,6 +44,14 @@ personal data or browsing data.
   capture page (depth, page limit and so on, but not the address) are
   remembered in the browser's local storage for the extension, on your
   computer only. Removing the extension removes them.
+
+## Limited use
+
+The use of this information complies with the
+[Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/),
+including the Limited Use requirements. It is used only to make the images and
+ZIP files you ask for. It is not sold, not passed on, not used for
+advertising, and nobody but you can see it.
 
 ## Report a problem, request a feature
 
