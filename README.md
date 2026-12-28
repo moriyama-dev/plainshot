@@ -25,12 +25,12 @@ macOS and Linux.
 
 There are two ways to install Plainshot. Both work on Windows, macOS and Ubuntu.
 
-|                                               | Chrome Web Store | GitHub            |
-| --------------------------------------------- | ---------------- | ----------------- |
-| Version                                       | 0.1.0            | the latest, 0.2.0 |
-| Capture one page                              | Yes              | Yes               |
-| [Capture a whole site](#capture-a-whole-site) | Not yet          | Yes               |
-| Updates                                       | by itself        | run one command   |
+|                                               | Chrome Web Store | GitHub          |
+| --------------------------------------------- | ---------------- | --------------- |
+| Version                                       | 0.2.0            | 0.2.0           |
+| Capture one page                              | Yes              | Yes             |
+| [Capture a whole site](#capture-a-whole-site) | Yes              | Yes             |
+| Updates                                       | by itself        | run one command |
 
 ### From the Chrome Web Store (easiest, updates by itself)
 
