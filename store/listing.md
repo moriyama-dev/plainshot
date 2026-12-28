@@ -53,7 +53,8 @@ Private by design
 While capturing, the browser shows a "started debugging this browser" notice. That is the browser telling you Plainshot is using its built-in renderer to draw the full page. It closes as soon as the capture is saved; cancelling it stops a site capture and keeps the pages saved so far.
 
 Open source (MIT): https://github.com/moriyama-dev/plainshot
-Right-click the toolbar button for "Report a problem" and "Request a feature".
+Report a problem or request a feature: https://github.com/moriyama-dev/plainshot/issues
+You can also right-click the toolbar button for "Report a problem" and "Request a feature".
 ```
 
 ## Detailed description — Japanese
@@ -86,7 +87,8 @@ Plainshot は、ウェブページ全体（画面に見えていない下の部�
 キャプチャ中、ブラウザに「デバッグを開始しました」という通知が出ます。ページ全体を描画するためにブラウザ内蔵の仕組みを使っていることを、ブラウザが知らせているものです。保存が終わると消えます。サイトをまとめて保存している途中でこの通知をキャンセルすると、そこで止まり、そこまでのページが保存されます。
 
 オープンソース（MIT）：https://github.com/moriyama-dev/plainshot
-ツールバーのボタンを右クリックすると「問題を報告」「要望を伝える」があります。
+問題の報告・要望：https://github.com/moriyama-dev/plainshot/issues
+ツールバーのボタンを右クリックしても「問題を報告」「要望を伝える」を開けます。
 ```
 
 ## Single purpose (Chrome)

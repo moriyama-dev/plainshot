@@ -137,9 +137,9 @@ try {
       800,
       `<div style="position:absolute;left:80px;top:90px;width:600px">
         <div style="font-size:48px;font-weight:800;margin-bottom:46px">Private by design</div>
-        ${bullet('No upload, no account', 'The image is made in your browser and saved to your computer.')}
-        ${bullet('No tracking', 'No analytics and no network requests of any kind.')}
-        ${bullet('Only the tab you click', 'No access to any other site, ever.')}
+        ${bullet('No upload, no account', 'Images are made in your browser and saved to your computer.')}
+        ${bullet('No tracking', 'No analytics. Plainshot sends nothing to anyone.')}
+        ${bullet('Only what you ask for', 'The tab you click, or the site you choose to capture.')}
         ${bullet('Open source', 'MIT licensed, on GitHub.')}
       </div>
       <div style="position:absolute;left:780px;top:220px;width:400px">
@@ -149,7 +149,9 @@ try {
         <div style="background:#fff;color:#1d2733;border-radius:12px;padding:10px 0;font-size:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)">
           <div style="padding:14px 26px;font-weight:600">Plainshot — Full Page Screenshot</div>
           <div style="height:1px;background:#e3e8ee;margin:4px 0"></div>
-          <div style="padding:14px 26px;background:#e8f0fe">Report a problem</div>
+          <div style="padding:14px 26px;background:#e8f0fe">Capture this site…</div>
+          <div style="padding:14px 26px">Report a problem</div>
+          <div style="padding:14px 26px">Request a feature</div>
           <div style="padding:14px 26px">GitHub</div>
         </div>
         <div style="font-size:18px;opacity:.8;margin-top:16px;text-align:right">Right-click the toolbar button</div>
